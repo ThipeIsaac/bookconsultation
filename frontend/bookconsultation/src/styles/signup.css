@@ -1,0 +1,331 @@
+/* ============================================
+   SIGNUP — Clean Split Card
+   Mint Green + White | Soft & Friendly
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+:root {
+  --mint-400: #3ecf9b;
+  --mint-500: #1db87a;
+  --mint-600: #169960;
+  --mint-700: #0f6b43;
+
+  --white:    #ffffff;
+  --gray-50:  #f9fafb;
+  --gray-300: #d1d5db;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --gray-900: #111827;
+
+  --error:    #ef4444;
+  --error-bg: #fef2f2;
+
+  --font-body: 'Nunito', sans-serif;
+  --font-head: 'Poppins', sans-serif;
+  --shadow-input: 0 0 0 3px rgba(62, 207, 155, 0.20);
+  --transition: 0.2s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; }
+
+body {
+  min-height: 100%;
+  margin: 0;
+  font-family: var(--font-body);
+  background: #eaf8f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* ══════════════════════════════
+   CARD
+   JSX order: .right-panel | .signUpHeading | form
+   Grid: col1 = green panel, col2 = heading+form
+   ══════════════════════════════ */
+.mainSection {
+  width: 100%;
+  max-width: 940px;
+  min-height: 580px;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "panel heading"
+    "panel form";
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 56px rgba(15, 107, 67, 0.15), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* ── Left green panel ── */
+.right-panel {
+  grid-area: panel;
+  background: linear-gradient(160deg, var(--mint-400) 0%, var(--mint-500) 45%, var(--mint-700) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.right-panel::before {
+  content: '';
+  position: absolute;
+  top: -90px; left: -70px;
+  width: 300px; height: 300px;
+  background: rgba(255,255,255,0.10);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.right-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -70px; right: -50px;
+  width: 240px; height: 240px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.right-panel h2 {
+  font-family: var(--font-head);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.9rem;
+  line-height: 1.2;
+  position: relative;
+  z-index: 1;
+}
+
+.right-panel p {
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.7;
+  margin-bottom: 2.25rem;
+  position: relative;
+  z-index: 1;
+  max-width: 210px;
+}
+
+.right-panel a {
+  display: inline-block;
+  padding: 0.65rem 2.25rem;
+  border: 2px solid var(--white);
+  border-radius: 99px;
+  color: var(--white);
+  font-family: var(--font-head);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+  position: relative;
+  z-index: 1;
+}
+
+.right-panel a:hover {
+  background: var(--white);
+  color: var(--mint-600);
+}
+
+/* ── Heading ── */
+.signUpHeading {
+  grid-area: heading;
+  background: var(--white);
+  font-family: var(--font-head);
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 700;
+  color: var(--gray-900);
+  letter-spacing: -0.02em;
+  padding: 2.5rem 3rem 0.75rem;
+  text-align: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* ── Form ── */
+.mainSection > form {
+  grid-area: form;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 3rem 2.5rem;
+  gap: 0.75rem;
+  overflow-y: auto;
+}
+
+.mainSection > form > * {
+  width: 100%;
+  max-width: 460px;
+}
+
+/* ══════════════════════════════
+   FIELD GROUPS
+   ══════════════════════════════ */
+.field-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 460px;
+}
+
+.field-group label {
+  width: 145px;
+  min-width: 145px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  text-align: right;
+  line-height: 1.4;
+}
+
+.field-group input,
+.field-group select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Inputs ── */
+form input[type="text"],
+form input[type="password"],
+form select {
+  width: 100%;
+  padding: 0.62rem 1rem;
+  border: 1.5px solid var(--gray-300);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--gray-900);
+  background: var(--gray-50);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+form input:focus,
+form select:focus {
+  border-color: var(--mint-400);
+  background: var(--white);
+  box-shadow: var(--shadow-input);
+}
+
+form input:hover,
+form select:hover { border-color: var(--mint-500); }
+
+form select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+/* ── Errors ── */
+form p.error-msg {
+  font-size: 0.76rem;
+  color: var(--error);
+  background: var(--error-bg);
+  border-radius: 6px;
+  padding: 0.28rem 0.6rem 0.28rem calc(145px + 1rem + 0.6rem);
+  font-weight: 500;
+  max-width: 460px;
+}
+
+/* ── Submit button ── */
+form button[type="submit"] {
+  width: 100%;
+  max-width: 460px;
+  padding: 0.78rem 1rem;
+  background: var(--mint-500);
+  color: var(--white);
+  border: none;
+  border-radius: 99px;
+  font-family: var(--font-head);
+  font-size: 0.97rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 2px 14px rgba(29, 184, 122, 0.35);
+  margin-top: 0.25rem;
+}
+
+form button[type="submit"]:hover {
+  background: var(--mint-600);
+  box-shadow: 0 4px 20px rgba(29, 184, 122, 0.45);
+  transform: translateY(-1px);
+}
+
+form button[type="submit"]:active {
+  transform: translateY(0);
+  background: var(--mint-700);
+  box-shadow: none;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════ */
+@media (max-width: 720px) {
+  body { padding: 0; align-items: flex-start; background: var(--white); }
+
+  .mainSection {
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 100vh;
+    max-width: 100%;
+  }
+
+  .right-panel {
+    width: 100%;
+    min-height: 200px;
+    border-radius: 0;
+  }
+
+  .signUpHeading {
+    display: block;
+    padding: 2rem 1.5rem 0.75rem;
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .mainSection > form {
+    padding: 0.5rem 1.5rem 2.5rem;
+    align-items: stretch;
+  }
+
+  .mainSection > form > * { max-width: 100%; }
+
+  .field-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    max-width: 100%;
+  }
+
+  .field-group label { width: auto; min-width: unset; text-align: left; }
+
+  form p.error-msg { padding-left: 0.6rem; max-width: 100%; }
+
+  form button[type="submit"] { max-width: 100%; }
+}
+
+@media (max-width: 420px) {
+  .signUpHeading { padding: 1.5rem 1.25rem 0.5rem; }
+  .mainSection > form { padding: 0.5rem 1.25rem 2rem; }
+}
