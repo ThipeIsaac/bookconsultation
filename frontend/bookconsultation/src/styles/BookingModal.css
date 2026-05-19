@@ -1,0 +1,188 @@
+/* ── Overlay ──────────────────────────────────────────────────────── */
+.bm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Modal box ───────────────────────────────────────────────────── */
+.bm-modal {
+    position: relative;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 12px 40px rgba(34, 170, 100, 0.15);
+    outline: none;
+    font-family: 'Segoe UI', sans-serif;
+    border: 1px solid #b2dfcf;
+    /* override react-modal defaults */
+    inset: unset !important;
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+.bm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.bm-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bm-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.bm-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a5c3a;
+}
+
+.bm-close {
+    background: #e8f7ef;
+    border: 1px solid #b2dfcf;
+    font-size: 14px;
+    color: #2aaa6e;
+    cursor: pointer;
+    padding: 5px 9px;
+    border-radius: 8px;
+    transition: background 0.15s;
+    line-height: 1;
+}
+
+.bm-close:hover {
+    background: #d0f0e0;
+    color: #1a7a4a;
+}
+
+/* ── Divider ─────────────────────────────────────────────────────── */
+.bm-divider {
+    height: 1px;
+    background: #e0f2ea;
+    margin-bottom: 1.25rem;
+}
+
+/* ── Body & Fields ───────────────────────────────────────────────── */
+.bm-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.bm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bm-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.bm-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2aaa6e;
+    letter-spacing: 0.02em;
+}
+
+.bm-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border: 1px solid #b2dfcf;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #1a3a2a;
+    background: #f5fbf8;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.bm-input:focus {
+    border-color: #2aaa6e;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(42, 170, 110, 0.12);
+}
+
+.bm-input::placeholder {
+    color: #a8d5bc;
+}
+
+/* ── Error ───────────────────────────────────────────────────────── */
+.bm-error {
+    font-size: 13px;
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 0;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────── */
+.bm-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 1.5rem;
+}
+
+.bm-btn-cancel {
+    padding: 10px 22px;
+    border: 1px solid #b2dfcf;
+    border-radius: 50px;
+    background: #ffffff;
+    color: #2aaa6e;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.bm-btn-cancel:hover:not(:disabled) {
+    background: #e8f7ef;
+}
+
+/* Matches the green Login button from your screenshot */
+.bm-btn-create {
+    padding: 10px 28px;
+    border: none;
+    border-radius: 50px;
+    background: #2aaa6e;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    box-shadow: 0 4px 14px rgba(42, 170, 110, 0.3);
+}
+
+.bm-btn-create:hover:not(:disabled) {
+    background: #22925e;
+}
+
+.bm-btn-create:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.bm-btn-cancel:disabled,
+.bm-btn-create:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

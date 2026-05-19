@@ -6,9 +6,9 @@ class LectureControllers {
 
         try {
 
-            const {LectureID, ConsultationDate, ConsultationTime} =  req.body;
+            const {LectureID, CourseCode, ConsultationDate, ConsultationTime} =  req.body;
 
-            if (!LectureID || !ConsultationDate || !ConsultationTime){
+            if (!LectureID || !CourseCode || !ConsultationDate || !ConsultationTime){
 
                 return res.status(400).json({
                     success: false,
@@ -17,7 +17,7 @@ class LectureControllers {
             }
 
             const consultationDetails = await lectureServices.CreateConsultation(
-                LectureID, ConsultationDate, ConsultationTime
+                LectureID, CourseCode, ConsultationDate, ConsultationTime
             );
 
             res.status(201).json({
@@ -39,11 +39,10 @@ class LectureControllers {
 
         try {
 
-            const {StudentID, ConsultationDate, ConsultationTime } = req.body;
+            const {LectureID, ConsultationDate, ConsultationTime } = req.body;
 
             const consultationDetails = await lectureServices.CancelConsultation(
-            StudentID, ConsultationDate, ConsultationTime
-            );
+            LectureID, ConsultationDate, ConsultationTime);
 
         res.status(200).json({
             success: true,
@@ -59,20 +58,20 @@ class LectureControllers {
 
     }
 
-    async VeiwConsultation(req, res, next){
+    async ViewConsultation(req, res, next){
 
         try {
 
         const { LectureID } = req.params;
 
         if(!LectureID){
-            req.status.jason({
+            return res.status(400).json({
                 success: false,
-                message: "Student ID is required"
+                message: "Lecture ID is required"
             });
         }
 
-        const consultations = await lectureServices.ViewConsultation(StudentID);
+        const consultations = await lectureServices.ViewConsultation(LectureID);
 
         res.status(200).json({
 

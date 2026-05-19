@@ -1,0 +1,97 @@
+/* ── Calendar wrapper ─────────────────────────────────────────────── */
+.cal-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ── FullCalendar container ──────────────────────────────────────── */
+.cal-fc-container {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #b2dfcf;
+    padding: 1.25rem;
+    box-shadow: 0 4px 20px rgba(34, 170, 100, 0.08);
+}
+
+/* ── FullCalendar overrides ──────────────────────────────────────── */
+.cal-fc-container .fc-toolbar-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a5c3a;
+}
+
+.cal-fc-container .fc-button-primary {
+    background-color: #e8f7ef !important;
+    border: 1px solid #b2dfcf !important;
+    color: #2aaa6e !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    padding: 5px 14px !important;
+    box-shadow: none !important;
+    transition: background 0.15s !important;
+}
+
+.cal-fc-container .fc-button-primary:hover {
+    background-color: #d0f0e0 !important;
+    border-color: #2aaa6e !important;
+}
+
+.cal-fc-container .fc-button-primary:not(:disabled):active,
+.cal-fc-container .fc-button-primary.fc-button-active {
+    background-color: #2aaa6e !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.cal-fc-container .fc-daygrid-day:hover {
+    background-color: #e8f7ef;
+    cursor: pointer;
+}
+
+.cal-fc-container .fc-daygrid-day-number {
+    font-size: 13px;
+    color: #374151;
+    font-weight: 500;
+}
+
+.cal-fc-container .fc-day-today {
+    background-color: #d0f0e2 !important;
+}
+
+.cal-fc-container .fc-day-today .fc-daygrid-day-number {
+    color: #1a7a4a;
+    font-weight: 700;
+}
+
+.cal-fc-container .fc-event {
+    background-color: #2aaa6e;
+    border: none;
+    border-radius: 5px;
+    font-size: 11px;
+    padding: 2px 5px;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.cal-fc-container .fc-col-header-cell-cushion {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2aaa6e;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.cal-fc-container .fc-scrollgrid {
+    border-color: #e0f2ea !important;
+}
+
+.cal-fc-container .fc-scrollgrid td,
+.cal-fc-container .fc-scrollgrid th {
+    border-color: #e0f2ea !important;
+}

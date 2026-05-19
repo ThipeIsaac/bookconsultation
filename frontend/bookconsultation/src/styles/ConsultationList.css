@@ -1,0 +1,169 @@
+/* ── Wrapper ──────────────────────────────────────────────────────── */
+.cl-wrapper {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #b2dfcf;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(34, 170, 100, 0.08);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+.cl-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+}
+
+.cl-icon {
+    font-size: 20px;
+}
+
+.cl-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a5c3a;
+    flex: 1;
+}
+
+/* count badge — mint green pill, matching your theme */
+.cl-count {
+    background: #e8f7ef;
+    color: #2aaa6e;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 99px;
+    border: 1px solid #b2dfcf;
+}
+
+/* ── Cancel error ────────────────────────────────────────────────── */
+.cl-cancel-error {
+    font-size: 13px;
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 0 0 1rem;
+}
+
+/* ── Empty state ─────────────────────────────────────────────────── */
+.cl-empty {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.cl-empty-icon {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.cl-empty p {
+    margin: 0;
+    font-size: 14px;
+    color: #4b8b6a;
+}
+
+.cl-empty-sub {
+    font-size: 12px !important;
+    color: #a8d5bc !important;
+    margin-top: 4px !important;
+}
+
+/* ── List ────────────────────────────────────────────────────────── */
+.cl-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ── Item ────────────────────────────────────────────────────────── */
+.cl-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid #e0f2ea;
+    background: #f5fbf8;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.cl-item:hover {
+    background: #e8f7ef;
+    border-color: #b2dfcf;
+}
+
+/* ── Number badge ────────────────────────────────────────────────── */
+.cl-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #e8f7ef;
+    color: #2aaa6e;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #b2dfcf;
+}
+
+/* ── Info block ──────────────────────────────────────────────────── */
+.cl-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.cl-course {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a5c3a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cl-lecture {
+    font-size: 12px;
+    color: #4b8b6a;
+}
+
+.cl-datetime {
+    font-size: 12px;
+    color: #a8d5bc;
+}
+
+/* ── Cancel button ───────────────────────────────────────────────── */
+.cl-btn-cancel {
+    flex-shrink: 0;
+    padding: 7px 18px;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+}
+
+.cl-btn-cancel:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+}
+
+.cl-btn-cancel:active {
+    transform: scale(0.97);
+}
